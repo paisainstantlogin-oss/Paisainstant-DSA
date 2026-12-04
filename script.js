@@ -21,8 +21,9 @@ function checkPin() {
     werize_business: "WeRize Business Loan",
     lnt: "L&T Finance",
     tata: "Tata Capital – Personal Loan",
+    unity: "Unity Bank",
   };
-  const additionalLenders = ["moneycontrol", "werize_salary", "werize_business", "lnt", "tata"];
+  const additionalLenders = ["moneycontrol", "werize_salary", "werize_business", "lnt", "tata", "unity"];
 
   if (pin.length !== 6) {
     box.innerHTML = "<p>Enter a valid 6-digit pincode</p>";
