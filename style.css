@@ -350,3 +350,17 @@
 }
 @media(max-width:720px) and (prefers-reduced-motion:reduce){.hero .payout-stack>.hero-card,.payout-hook,.payout-hook::after,.payout-hook-art,.payout-hook h2,.payout-money,.cta-emoji,.float .float-whatsapp,.float .float-whatsapp svg{animation:none!important;transition:none!important}}
 
+
+
+/* Unity Bank logo: keep the complete mark visible inside the lender icon */
+.grid .card>.unity-bank-icon{
+  width:48px!important;height:48px!important;min-width:48px;min-height:48px;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.grid .card>.unity-bank-icon img{
+  display:block!important;width:48px!important;height:48px!important;
+  max-width:48px!important;max-height:48px!important;min-width:48px;min-height:48px;
+  object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;
+}
