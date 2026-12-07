@@ -129,6 +129,30 @@
   #white-label-demo .calculator-disclaimer{margin:12px 0 0;color:#706874;font-size:10px;line-height:1.45}
   @media(max-width:900px){#white-label-demo .loan-calculator{max-width:820px;margin:24px auto 0}}
   @media(max-width:560px){#white-label-demo .loan-calculator{padding:17px;border-radius:17px}#white-label-demo .calculator-results{grid-template-columns:1fr}#white-label-demo .calculator-tenure{grid-template-columns:minmax(0,1fr) 105px}}
+
+  /* Softer, compact interface shared by the main site and DSA white-label portals */
+  :root{--pink:#f16fa8;--yellow:#ffe58a;--ink:#554b57;--muted:#817783;--line:#f2e7ed}
+  body{font-size:14px;color:#554b57;background:linear-gradient(135deg,#fffafd 0%,#fff 58%,#fffdf3 100%)}
+  p,small,.muted{color:#817783}
+  h1{font-size:clamp(30px,4.8vw,52px);line-height:1.08}
+  h2{font-size:clamp(21px,3vw,28px)}
+  h3{font-size:17px}
+  .brand-copy strong,.brand strong{font-size:20px}
+  .pill,.eyebrow{font-size:10px;letter-spacing:1px}
+  .btn,.primary,.secondary,.join-mini,.header .join-mini,.moneycontrol-apply,button,
+  .apply-btn,.apply-now,.lender-card a,.loan-card a{
+    font-size:12px!important;min-height:36px!important;padding:8px 13px!important;
+    border-radius:10px!important;box-shadow:0 2px 7px #e9a9c51c!important
+  }
+  .lender-card,.loan-card,.card,.partner-card{border-color:#f2e8ee!important;box-shadow:0 4px 14px #b88ca10d!important}
+  .lender-card h3,.loan-card h3,.card h3{font-size:15px!important;color:#5b515d!important}
+  .section-head h2,.cta h2{font-size:25px}
+  @media(max-width:560px){
+    body{font-size:13px}
+    h1{font-size:clamp(27px,7vw,38px)}
+    .btn,.primary,.secondary,.join-mini,.header .join-mini,.moneycontrol-apply,button,.apply-btn,.apply-now{font-size:11px!important;min-height:34px!important;padding:7px 10px!important}
+  }
+
 </style>
 </head>
 <body id="white-label-demo">
@@ -167,37 +191,7 @@
   <a class="moneycontrol-apply" id="moneycontrol-apply" href="https://www.moneycontrolpay.com/?utm_source=PAISAINSTANT&amp;utm_campaign=Login" target="_blank" rel="noopener">Apply Now <span aria-hidden="true">↗</span></a>
 </article>
   </div>
-  <aside class="loan-calculator" aria-labelledby="loan-calculator-title">
-    <h2 id="loan-calculator-title">Loan Calculator</h2>
-    <p class="loan-calculator-intro">Estimate your monthly payment and repayment total.</p>
-    <div class="calculator-field">
-      <label for="loan-amount">Loan Amount (₹)</label>
-      <input class="calculator-input" id="loan-amount" type="number" min="10000" max="5000000" step="10000" value="500000" inputmode="numeric">
-      <input class="calculator-range" id="loan-amount-range" type="range" min="10000" max="5000000" step="10000" value="500000" aria-label="Adjust loan amount">
-    </div>
-    <div class="calculator-field">
-      <label for="interest-rate">Interest Rate (%)</label>
-      <input class="calculator-input" id="interest-rate" type="number" min="0" max="60" step="0.1" value="12" inputmode="decimal">
-    </div>
-    <div class="calculator-field">
-      <label for="loan-tenure">Loan Tenure</label>
-      <div class="calculator-tenure">
-        <input class="calculator-input" id="loan-tenure" type="number" min="1" max="360" step="1" value="5" inputmode="numeric">
-        <select class="calculator-select" id="loan-tenure-unit" aria-label="Tenure unit">
-          <option value="months">Months</option>
-          <option value="years" selected>Years</option>
-        </select>
-      </div>
-    </div>
-    <button class="calculate-emi" id="calculate-emi" type="button">Calculate EMI</button>
-    <p class="calculator-error" id="calculator-error" role="status" aria-live="polite" hidden></p>
-    <div class="calculator-results" aria-live="polite" hidden>
-      <div class="calculator-result calculator-result-primary"><span>Monthly EMI</span><strong id="monthly-emi">—</strong></div>
-      <div class="calculator-result"><span>Total Interest</span><strong id="total-interest">—</strong></div>
-      <div class="calculator-result"><span>Total Repayment</span><strong id="total-repayment">—</strong></div>
-    </div>
-    <p class="calculator-disclaimer" hidden>Illustrative calculation only. Actual EMI may vary by lender terms.</p>
-  </aside>
+  
 </section>
 
 <section id="lenders" class="section">
@@ -347,75 +341,7 @@
     }
   })();
 </script>
-<script>
-  (() => {
-    const amountInput = document.getElementById("loan-amount");
-    const amountRange = document.getElementById("loan-amount-range");
-    const rateInput = document.getElementById("interest-rate");
-    const tenureInput = document.getElementById("loan-tenure");
-    const tenureUnit = document.getElementById("loan-tenure-unit");
-    const errorNode = document.getElementById("calculator-error");
-    const resultsNode = document.querySelector(".calculator-results");
-    const disclaimerNode = document.querySelector(".calculator-disclaimer");
-    const emiNode = document.getElementById("monthly-emi");
-    const interestNode = document.getElementById("total-interest");
-    const repaymentNode = document.getElementById("total-repayment");
-    const formatRupees = value => new Intl.NumberFormat("en-IN", {
-      style: "currency", currency: "INR", maximumFractionDigits: 0
-    }).format(value);
 
-    function hidePreviousResults() {
-      resultsNode.hidden = true;
-      disclaimerNode.hidden = true;
-      errorNode.hidden = true;
-      errorNode.textContent = "";
-    }
-
-    function calculateEmi() {
-      hidePreviousResults();
-      const principal = Number(amountInput.value);
-      const annualRate = Number(rateInput.value);
-      const enteredTenure = Number(tenureInput.value);
-      const months = enteredTenure * (tenureUnit.value === "years" ? 12 : 1);
-      const isValid = amountInput.value !== "" && Number.isFinite(principal) && principal >= 10000 && principal <= 5000000
-        && rateInput.value !== "" && Number.isFinite(annualRate) && annualRate >= 0 && annualRate <= 60
-        && tenureInput.value !== "" && Number.isFinite(months) && months >= 1 && months <= 360;
-
-      if (!isValid) {
-        errorNode.textContent = "Enter an amount from ₹10,000 to ₹50,00,000, a rate from 0% to 60%, and tenure up to 30 years.";
-        emiNode.textContent = interestNode.textContent = repaymentNode.textContent = "—";
-        errorNode.hidden = false;
-        return;
-      }
-
-      errorNode.textContent = "";
-      const monthlyRate = annualRate / 1200;
-      const emi = monthlyRate === 0
-        ? principal / months
-        : principal * monthlyRate * (1 + monthlyRate) ** months / ((1 + monthlyRate) ** months - 1);
-      const repayment = emi * months;
-      emiNode.textContent = formatRupees(emi);
-      interestNode.textContent = formatRupees(repayment - principal);
-      repaymentNode.textContent = formatRupees(repayment);
-      resultsNode.hidden = false;
-      disclaimerNode.hidden = false;
-    }
-
-    amountInput.addEventListener("input", () => {
-      const amount = Number(amountInput.value);
-      if (amountInput.value !== "" && amount >= Number(amountRange.min) && amount <= Number(amountRange.max)) amountRange.value = String(amount);
-      hidePreviousResults();
-    });
-    amountRange.addEventListener("input", () => {
-      amountInput.value = amountRange.value;
-      hidePreviousResults();
-    });
-    rateInput.addEventListener("input", hidePreviousResults);
-    tenureInput.addEventListener("input", hidePreviousResults);
-    tenureUnit.addEventListener("change", hidePreviousResults);
-    document.getElementById("calculate-emi").addEventListener("click", calculateEmi);
-  })();
-</script>
 <script>
   (() => {
     const promo = document.querySelector(".moneycontrol-card");
