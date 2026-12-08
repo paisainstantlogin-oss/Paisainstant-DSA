@@ -19,11 +19,10 @@ function checkPin() {
     idfc: "IDFC Bank – Salary",
     werize_salary: "WeRize Salary Loan",
     werize_business: "WeRize Business Loan",
-    lnt: "L&T Finance",
     tata: "Tata Capital – Personal Loan",
     unity: "Unity Bank",
   };
-  const additionalLenders = ["moneycontrol", "werize_salary", "werize_business", "lnt", "tata", "unity"];
+  const additionalLenders = ["moneycontrol", "werize_salary", "werize_business", "tata", "unity"];
 
   if (pin.length !== 6) {
     box.innerHTML = "<p>Enter a valid 6-digit pincode</p>";
