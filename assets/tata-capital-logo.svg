@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="72" fill="#fff"/>
+<g fill="#07568d" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="256" y="230" font-size="66" font-weight="800" letter-spacing="-3">TATA</text>
+<text x="256" y="300" font-size="61" font-weight="500" letter-spacing="-2">CAPITAL</text>
+</g>
+<rect x="128" y="319" width="256" height="10" fill="#d7e51d"/>
+</svg>
