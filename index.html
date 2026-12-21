@@ -154,6 +154,23 @@
   }
 
 </style>
+<style>
+#white-label-demo{--pink:#cf2855;--ink:#171717;--muted:#626262;font-family:Roboto,Arial,sans-serif;background:#fff4f8!important;color:#171717!important}
+#white-label-demo :is(main,.hero,#lenders,.section-head,.grid){background:transparent!important}
+#white-label-demo h1{font-size:clamp(28px,4vw,42px);font-weight:700}
+#white-label-demo .hero h1 em{color:#cf2855!important;-webkit-text-fill-color:#cf2855!important}
+#white-label-demo h2{font-size:22px;font-weight:700}
+#white-label-demo .grid .card h3{font-size:18px!important;font-weight:600;color:#171717!important}
+#white-label-demo .grid .card p{font-size:14px;color:#626262!important;font-weight:400}
+#white-label-demo :is(.btn.primary,.moneycontrol-apply,.grid .card .apply,.pin-check button,.header .join-mini,.registration-cta){background:linear-gradient(110deg,#b91e49,#cf2855)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;color:white!important;font-size:16px!important;font-weight:600;min-height:44px!important}
+#white-label-demo .btn.ghost{background:#16794a!important;border:0!important;border-radius:999px!important;box-shadow:none!important;color:white!important;font-size:16px!important;min-height:44px!important}
+#white-label-demo .grid .card{border:1px solid #f0d5df!important;border-radius:16px;box-shadow:0 4px 14px #a82b5210!important}
+.loan-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+#white-label-demo .loan-filters button{border:1px solid #cf2855;background:white;color:#a51c42;border-radius:999px!important;min-height:44px!important;font-size:14px!important;font-weight:600;cursor:pointer}
+#white-label-demo .loan-filters button[aria-pressed=true]{background:#cf2855;color:white}
+.partner-registration{background:white;border:1px solid #f0d5df;border-radius:16px;padding:18px;margin:18px 0}
+.registration-cta{display:inline-flex;align-items:center;padding:10px 20px;text-decoration:none}
+</style>
 </head>
 <body id="white-label-demo">
 <header class="header">
@@ -174,6 +191,7 @@
   <a href="https://wa.me/917239975225" class="btn ghost" target="_blank" rel="noopener">WhatsApp Support</a>
 </div>
 
+<section class="partner-registration"><h2>Partner Registration</h2><p>Become a Paisainstant DSA Partner</p><p>Zero Registration Fees • Free White Label Website • Attractive Payout &amp; Dedicated Support</p><a class="registration-cta" href="/register.html">Register Now</a></section>
 <div class="pin-check">
   <input id="pinInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter Pincode">
   <button onclick="checkPin()">Check Pincode</button>
@@ -193,6 +211,7 @@
 
 <section id="lenders" class="section">
   <div class="section-head"><div><span class="eyebrow">LOGIN PORTAL</span><h2>Choose Your Lender</h2></div></div>
+  <div class="loan-filters" role="group" aria-label="Loan categories"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="personal" aria-pressed="false">Personal Loan</button><button type="button" data-filter="instant" aria-pressed="false">Instant Loan</button></div>
   <div class="grid">
     <article class="card featured"><div class="icon"><img src="/assets/muthoot-logo.png" alt="Muthoot Finance logo" loading="lazy"></div><div><h3>Muthoot EMI</h3><p>Business • Self Employed</p></div><a class="apply" href="https://creditlink.finbox.in/?partnerCode=LS_POIOUY&agentCode=sc113648&productType=business_loan_emi&agentId=muthootpi" target="_blank">Apply Now ↗</a></article>
     <article class="card"><div class="icon"><img src="/assets/muthoot-logo.png" alt="Muthoot Finance logo" loading="lazy"></div><div><h3>Muthoot Salary</h3><p>Salary Loan</p></div><a class="apply" href="https://creditlink.finbox.in/?partnerCode=LS_POIOUY&amp;agentCode=sc113648&amp;productType=business_loan_emi&amp;agentId=Muthootsalary" target="_blank" rel="noopener">Apply Now ↗</a></article>
@@ -254,5 +273,8 @@
     window.addEventListener("resize", matchPromoDimensions, { passive: true });
     if ("ResizeObserver" in window) new ResizeObserver(matchPromoDimensions).observe(promo);
   })();
+</script>
+<script>
+(()=>{const filters=document.querySelector('.loan-filters');if(!filters)return;const cards=[...document.querySelectorAll('#lenders .grid > article.card')];filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;const f=b.dataset.filter;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cards.forEach(c=>{const t=(c.querySelector('h3')?.textContent+' '+c.querySelector('p')?.textContent).toLowerCase();const instant=/instant|pan\s*\+\s*aadhaar/.test(t);const personal=instant||/personal loan|salary/.test(t);c.hidden=!(f==='all'||(f==='personal'&&personal)||(f==='instant'&&instant));});});})();
 </script>
 </body></html>
