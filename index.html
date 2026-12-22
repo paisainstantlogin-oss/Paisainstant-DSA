@@ -243,6 +243,14 @@
 #white-label-demo .hero-copy{background:transparent!important}
 @media(max-width:600px){#white-label-demo .hero::before{font-size:17vw!important}}
 </style>
+<style>
+html body#white-label-demo{background:linear-gradient(125deg,#f3cdd8,#fff3f7 48%,#f3cdd8)!important}
+html body#white-label-demo .hero::before{content:none!important;display:none!important}
+html body#white-label-demo .hero{position:relative!important;isolation:isolate!important;background:linear-gradient(120deg,#f3cdd8,#fff3f7 50%,#f1c7d2)!important;overflow:hidden!important}
+html body#white-label-demo .hero .paisainstant-watermark{display:block!important;position:absolute!important;top:105px!important;left:0!important;right:0!important;text-align:center!important;font-size:17vw!important;line-height:1!important;letter-spacing:-.065em!important;font-weight:500!important;color:#c33158!important;opacity:.14!important;z-index:0!important;pointer-events:none!important;white-space:nowrap!important}
+html body#white-label-demo .hero .hero-copy{position:relative!important;z-index:1!important;background:transparent!important}
+html body#white-label-demo .hero .reference-hero,html body#white-label-demo .hero .hero-actions{background:transparent!important}
+</style>
 </head>
 <body id="white-label-demo">
 <header class="header">
@@ -254,7 +262,7 @@
 </header>
 
 <main>
-<section class="hero">
+<section class="hero"><div class="paisainstant-watermark" aria-hidden="true">Paisainstant</div>
   <div class="hero-copy">
 <div class="reference-hero"><h1>All Lenders. One Platform.</h1><p class="reference-partners">50+ Lending Partners</p><p class="reference-tagline">Your Trusted Business Partner</p></div>
 <div class="hero-actions">
