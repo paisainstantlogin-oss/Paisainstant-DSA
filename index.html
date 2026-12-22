@@ -255,7 +255,13 @@ html body#white-label-demo .hero .reference-hero,html body#white-label-demo .her
 <style>#white-label-demo #lenders .card .lender-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;grid-column:3;min-width:0}#white-label-demo #lenders .card .policy-toggle{background:#fff!important;color:#cf2454!important;border:1px solid #cf2454!important;border-radius:999px!important;font-size:12px!important;font-weight:600!important;padding:8px 12px!important;min-height:44px!important;white-space:nowrap;cursor:pointer}#white-label-demo #lenders .card .policy-toggle[aria-expanded=true] span{display:inline-block;transform:rotate(180deg)}#white-label-demo #lenders .card .lender-policy{grid-column:1/-1;width:100%;box-sizing:border-box;padding:10px;background:#fcf1f5;border-radius:8px;font-size:13px}#white-label-demo #lenders .card .lender-policy[hidden]{display:none!important}@media(max-width:600px){#white-label-demo #lenders .card .lender-actions{grid-column:2/-1!important;justify-self:end!important}}</style>
 <style>#white-label-demo .policy-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#white-label-demo .policy-columns strong{color:#cf2454;font-size:14px}#white-label-demo .policy-columns ul{padding-left:18px;margin:8px 0;line-height:1.6}#white-label-demo .policy-columns li{margin:4px 0} @media(max-width:600px){#white-label-demo .policy-columns{grid-template-columns:1fr;gap:8px}}</style>
 <style>html body#white-label-demo a.floating-wa:not([hidden]){position:fixed!important;left:14px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important;width:52px!important;height:52px!important;min-height:52px!important;min-width:52px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#25D366!important;color:white!important;border:0!important;border-radius:50%!important;box-shadow:0 3px 12px #0002!important;transform:none!important}html body#white-label-demo a.floating-wa[hidden]{display:none!important}html body#white-label-demo a.floating-wa::before,html body#white-label-demo a.floating-wa::after{content:none!important;display:none!important}</style>
-</head>
+<style>
+html body#white-label-demo .hero .hero-copy{position:relative!important}
+html body#white-label-demo .hero .main-banking-guide{position:absolute;left:calc(100% + 12px);top:0;width:clamp(180px,24vw,350px);pointer-events:none;z-index:1}
+html body#white-label-demo .hero .main-banking-guide img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
+@media(max-width:900px){html body#white-label-demo .hero .main-banking-guide{position:relative;left:auto;top:auto;width:clamp(115px,38vw,190px);margin:0 auto 8px}html body#white-label-demo .hero .main-banking-guide img{max-height:170px}}
+@media(prefers-reduced-motion:reduce){html body#white-label-demo .hero .main-banking-guide{display:none}}
+</style></head>
 <body id="white-label-demo">
 <header class="header">
   <div class="brand">
@@ -268,7 +274,7 @@ html body#white-label-demo .hero .reference-hero,html body#white-label-demo .her
 <main>
 <section class="hero"><div class="paisainstant-watermark" aria-hidden="true">Paisainstant</div>
   <div class="hero-copy">
-<div class="reference-hero"><h1>All Lenders. One Platform.</h1><p class="reference-partners">50+ Lending Partners</p><p class="reference-tagline">Your Trusted Business Partner</p></div>
+<div class="main-banking-guide" aria-hidden="true"><img src="/Animated%20Pink-Blazer%20Banking%20Guide.gif" alt="" decoding="async"></div><div class="reference-hero"><h1>All Lenders. One Platform.</h1><p class="reference-partners">50+ Lending Partners</p><p class="reference-tagline">Your Trusted Business Partner</p></div>
 <div class="hero-actions">
   <a href="#lenders" class="btn primary">View Login Links</a>
   
