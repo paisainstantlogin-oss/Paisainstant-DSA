@@ -172,6 +172,22 @@
 .registration-cta{display:inline-flex;align-items:center;padding:10px 20px;text-decoration:none}
 </style>
 <style>#white-label-demo #lenders .grid > article[hidden]{display:none!important}</style>
+<style>
+#white-label-demo #lenders .grid .card h3{font-size:16px!important;line-height:1.3!important;font-weight:600!important;text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;background-image:none!important;padding-bottom:0!important}
+#white-label-demo #lenders .grid .card h3::before,#white-label-demo #lenders .grid .card h3::after{content:none!important;display:none!important}
+#white-label-demo #lenders .grid .card p{font-size:13px!important;line-height:1.4!important}
+#white-label-demo #lenders .grid .card .apply{font-size:14px!important;white-space:nowrap}
+@media(max-width:600px){
+#white-label-demo #lenders .grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+#white-label-demo #lenders .grid .card:not([hidden]){display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;align-items:center!important;gap:9px!important;padding:12px!important;min-width:0!important;width:100%!important;box-sizing:border-box!important}
+#white-label-demo #lenders .grid .card .icon{width:40px!important;height:40px!important;min-width:0!important}
+#white-label-demo #lenders .grid .card h3{font-size:14px!important;overflow-wrap:anywhere}
+#white-label-demo #lenders .grid .card p{font-size:12px!important;overflow-wrap:anywhere}
+#white-label-demo #lenders .grid .card .apply{font-size:12px!important;padding:8px 10px!important;min-height:44px!important;min-width:0!important;width:auto!important;justify-self:end!important}
+#white-label-demo .loan-filters{gap:6px!important;margin:10px 0 14px!important}
+#white-label-demo .loan-filters button{font-size:12px!important;padding:8px 12px!important}
+}
+</style>
 </head>
 <body id="white-label-demo">
 <header class="header">
