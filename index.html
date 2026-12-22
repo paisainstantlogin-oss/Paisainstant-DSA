@@ -188,6 +188,28 @@
 #white-label-demo .loan-filters button{font-size:12px!important;padding:8px 12px!important}
 }
 </style>
+<style>
+#white-label-demo{font-family:Roboto,Arial,sans-serif!important;background:#fff!important}
+#white-label-demo .reference-hero{text-align:center;padding:18px 0 12px;background:#fcf1f5}
+#white-label-demo .reference-hero h1{font-family:inherit!important;font-size:clamp(25px,4vw,36px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:-.5px!important;color:#182126!important;-webkit-text-fill-color:#182126!important;margin:0 0 14px!important}
+#white-label-demo .reference-partners{font-size:clamp(20px,3vw,28px)!important;font-weight:600!important;color:#c92555!important;margin:0 0 12px!important}
+#white-label-demo .reference-tagline{font-size:16px!important;color:#666!important;margin:0!important}
+#white-label-demo .hero-actions{display:flex!important;flex-direction:column!important;gap:10px!important;background:#fcf1f5!important;padding:0 12px 16px!important}
+#white-label-demo .hero-actions .btn{width:100%!important;max-width:none!important;box-sizing:border-box!important;justify-content:center!important;font-size:18px!important;font-weight:600!important;min-height:52px!important}
+#white-label-demo .hero-actions .btn.primary,#white-label-demo .registration-cta{background:#cf2454!important}
+#white-label-demo .hero-actions .btn.ghost{background:#1ba45b!important}
+#white-label-demo .hero-actions [hidden]{display:none!important}
+#white-label-demo .partner-registration{background:#fcf1f5!important;border:1px solid #d9b9c5!important;border-radius:14px!important;padding:14px!important;text-align:left!important;margin:14px 0!important}
+#white-label-demo .partner-registration h2,#white-label-demo .reference-pin-title{font-size:22px!important;font-weight:600!important;color:#182126!important;margin:0 0 12px!important;line-height:1.25!important}
+#white-label-demo .partner-registration h2 span{color:#cf2454}
+#white-label-demo .partner-registration p{font-size:15px!important;color:#666!important;margin:0 0 10px!important}
+#white-label-demo .partner-registration ul{list-style:none;padding:0;margin:0 0 12px}
+#white-label-demo .partner-registration li{font-size:15px;line-height:1.5;margin:8px 0;color:#182126;display:flex;gap:10px}
+#white-label-demo .partner-registration li:before{content:"✓";color:#cf2454;font-weight:700}
+#white-label-demo .registration-cta{display:flex!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;min-height:52px!important;font-size:18px!important}
+#white-label-demo .pin-check{background:#fcf1f5!important;border-radius:14px!important;padding:14px!important;flex-wrap:wrap!important}
+#white-label-demo .reference-pin-title{width:100%;flex-basis:100%;grid-column:1/-1;text-align:left}
+</style>
 </head>
 <body id="white-label-demo">
 <header class="header">
@@ -201,15 +223,14 @@
 <main>
 <section class="hero">
   <div class="hero-copy">
-    <span class="pill">⚡ DSA PARTNER PORTAL</span>
-    <h1><span class="hero-heading-word hero-heading-word--1">⚡ Quick</span> <em><span class="hero-heading-word hero-heading-word--2 hero-heading-word--accent">Access</span> <span class="hero-heading-word hero-heading-word--3 hero-heading-word--accent">to Multiple Loan</span></em> <span class="hero-heading-word hero-heading-word--4">Offers</span></h1>
-    <div class="hero-actions">
+<div class="reference-hero"><h1>All Lenders. One Platform.</h1><p class="reference-partners">50+ Lending Partners</p><p class="reference-tagline">Your Trusted Business Partner</p></div>
+<div class="hero-actions">
   <a href="#lenders" class="btn primary">View Login Links</a>
   <a href="https://wa.me/917239975225" class="btn ghost" target="_blank" rel="noopener">WhatsApp Support</a>
 </div>
 
-<section class="partner-registration"><h2>Partner Registration</h2><p>Become a Paisainstant DSA Partner</p><p>Zero Registration Fees • Free White Label Website • Attractive Payout &amp; Dedicated Support</p><a class="registration-cta" href="/register.html">Register Now</a></section>
-<div class="pin-check">
+<section class="partner-registration"><h2><span aria-hidden="true">♧</span> Partner Registration</h2><p>Become a Paisainstant DSA Partner</p><ul><li>Zero Registration Fees</li><li>Free White Label Website</li><li>Attractive Payout &amp; Dedicated Support</li></ul><a class="registration-cta" href="/register.html">Register Now →</a></section>
+<div class="pin-check"><h2 class="reference-pin-title">Check Pincode</h2>
   <input id="pinInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter Pincode">
   <button onclick="checkPin()">Check Pincode</button>
   <div id="pinResults"></div>
