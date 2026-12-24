@@ -14,6 +14,7 @@ function checkPin() {
   const box = document.getElementById("pinResults");
   const names = {
     muthoot: "Muthoot EMI",
+    muthoot_daily: "Muthoot Daily EMI",
     poonawalla: "Poonawalla Fincorp",
     moneycontrol: "Moneycontrol",
     idfc: "IDFC Bank – Salary",
@@ -30,7 +31,7 @@ function checkPin() {
   }
 
   const matchedLenders = (window.PINCODE_LENDERS || {})[pin] || [];
-  const lenders = [...new Set([...matchedLenders, ...additionalLenders, ...(window.IDFC_PINCODES && window.IDFC_PINCODES.has(pin) ? ["idfc"] : [])])];
+  const lenders = [...new Set([...matchedLenders, ...(matchedLenders.includes("muthoot") ? ["muthoot_daily"] : []), ...additionalLenders, ...(window.IDFC_PINCODES && window.IDFC_PINCODES.has(pin) ? ["idfc"] : [])])];
   box.innerHTML = "<b>Available Lenders</b>" + lenders
     .map((id) => `<div class="pin-lender">✅ ${names[id] || id}</div>`)
     .join("");
